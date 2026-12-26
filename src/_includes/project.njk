@@ -5,7 +5,7 @@ layout: base.njk
   <header class="project-header">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="{{ '/projects/' | url }}">← All Projects</a>
+        <a href="{{ '/projects/' }}">← All Projects</a>
         {% if domain %}
           <span class="sep">/</span>
           <span class="domain-pill domain-{{ domain | domainSlug }}">{{ domain }}</span>
@@ -36,7 +36,7 @@ layout: base.njk
             Launch Interactive Demo ↓
           </a>
         {% endif %}
-        <a class="btn btn-ghost" href="{{ '/consulting/' | url }}">
+        <a class="btn btn-ghost" href="{{ '/consulting/' }}">
           Discuss Similar Work
         </a>
       </div>
@@ -47,7 +47,7 @@ layout: base.njk
     <div class="project-body prose">
       {% if heroImage %}
         <figure class="project-hero-figure">
-          <img src="{{ heroImage | url }}" alt="{{ heroAlt or title }}" loading="eager" />
+          <img src="{{ heroImage }}" alt="{{ heroAlt or title }}" loading="eager" />
           {% if heroCaption %}
             <figcaption>{{ heroCaption }}</figcaption>
           {% endif %}
@@ -80,7 +80,7 @@ layout: base.njk
                     <td><span class="status-pill status-{{ pub.status | domainSlug }}">{{ pub.status }}</span></td>
                     <td class="mono nowrap">
                       {% if pub.url %}
-                        <a href="{{ pub.url | url }}">PDF ↗</a>
+                        <a href="{{ pub.url }}">PDF ↗</a>
                       {% else %}
                         <span class="text-muted">Forthcoming</span>
                       {% endif %}
@@ -160,7 +160,7 @@ layout: base.njk
         <div class="spec-card spec-card-accent">
           <h2 class="spec-card-title">Contracting Relevance</h2>
           <p class="spec-card-copy">{{ consultingRelevance }}</p>
-          <a class="inline-link" href="{{ '/consulting/' | url }}">Explore Consulting Capabilities →</a>
+          <a class="inline-link" href="{{ '/consulting/' }}">Explore Consulting Capabilities →</a>
         </div>
       {% endif %}
     </aside>

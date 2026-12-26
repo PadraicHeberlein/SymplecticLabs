@@ -37,7 +37,7 @@ description: "Multidisciplinary projects across embedded systems, RF/SDR, applie
           </div>
 
           <h2 class="card-title">
-            <a href="{{ project.url | url }}">{{ project.data.title }}</a>
+            <a href="{{ project.url }}">{{ project.data.title }}</a>
           </h2>
           <p class="card-summary">{{ project.data.summary }}</p>
 
@@ -47,7 +47,7 @@ description: "Multidisciplinary projects across embedded systems, RF/SDR, applie
                 <li class="tag-chip">{{ tech }}</li>
               {% endfor %}
             </ul>
-            <a class="inline-link" href="{{ project.url | url }}">Open →</a>
+            <a class="inline-link" href="{{ project.url }}">Open →</a>
           </div>
         </article>
       {% endfor %}

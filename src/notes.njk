@@ -22,7 +22,7 @@ description: "Technical derivations, RF bench notes, embedded debugging logs, an
               <span class="domain-pill domain-{{ note.data.domain | domainSlug }}">{{ note.data.domain }}</span>
               <time class="mono text-muted" style="font-size: 0.78rem;" datetime="{{ note.date | isoDate }}">{{ note.date | readableDate }}</time>
             </div>
-            <h3><a href="{{ note.url | url }}">{{ note.data.title }}</a></h3>
+            <h3><a href="{{ note.url }}">{{ note.data.title }}</a></h3>
             <p>{{ note.data.summary }}</p>
           </article>
         {% endfor %}

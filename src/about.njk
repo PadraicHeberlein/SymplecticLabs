@@ -75,12 +75,12 @@ description: "About Padraic Heberlein and SymplecticLabs — background, toolcha
         </p>
         <div style="display: flex; flex-direction: column; gap: 0.55rem;">
           {% if site.docs.industryResume %}
-            <a class="btn btn-primary" href="{{ site.docs.industryResume | url }}" target="_blank" rel="noopener noreferrer">Industry Resume (PDF) ↗</a>
+            <a class="btn btn-primary" href="{{ site.docs.industryResume }}" target="_blank" rel="noopener noreferrer">Industry Resume (PDF) ↗</a>
           {% else %}
             <span class="tag-chip" style="padding: 0.45rem 0.65rem;">Industry Resume PDF — configure in <code>site.json</code></span>
           {% endif %}
           {% if site.docs.academicCv %}
-            <a class="btn btn-ghost" href="{{ site.docs.academicCv | url }}" target="_blank" rel="noopener noreferrer">Academic CV (PDF) ↗</a>
+            <a class="btn btn-ghost" href="{{ site.docs.academicCv }}" target="_blank" rel="noopener noreferrer">Academic CV (PDF) ↗</a>
           {% else %}
             <span class="tag-chip" style="padding: 0.45rem 0.65rem;">Academic CV PDF — configure in <code>site.json</code></span>
           {% endif %}

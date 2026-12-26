@@ -2,10 +2,14 @@ const markdownIt = require("markdown-it");
 const texmath = require("markdown-it-texmath");
 const katex = require("katex");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
+const { EleventyHtmlBasePlugin } = require("@11ty/eleventy");
 
 module.exports = function (eleventyConfig) {
   const isProd = process.env.ELEVENTY_ENV === "production";
   const pathPrefix = process.env.PATH_PREFIX || "/SymplecticLabs/";
+
+  // Rewrite root-relative URLs in Markdown & HTML cleanly for GitHub Pages pathPrefix
+  eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
 
   // Build-time Prism syntax highlighting (zero client JS)
   eleventyConfig.addPlugin(syntaxHighlight);
