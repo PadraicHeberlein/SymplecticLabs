@@ -1,14 +1,28 @@
 {
   "name": "symplecticlabs",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "SymplecticLabs — Multidisciplinary R&D lab, engineering portfolio, and embedded/RF consulting studio.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "PATH_PREFIX='/' npx @11ty/eleventy --serve",
+    "build": "ELEVENTY_ENV=production npx @11ty/eleventy",
+    "build:pages": "ELEVENTY_ENV=production PATH_PREFIX='/SymplecticLabs/' npx @11ty/eleventy",
+    "clean": "rm -rf _site"
   },
-  "keywords": [],
+  "keywords": [
+    "eleventy",
+    "portfolio",
+    "embedded-systems",
+    "rf-engineering",
+    "applied-mathematics",
+    "katex"
+  ],
+  "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
-    "@11ty/eleventy": "^3.2.0"
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.1",
+    "katex": "^0.16.21",
+    "markdown-it": "^14.1.0",
+    "markdown-it-texmath": "^1.0.0"
   }
 }

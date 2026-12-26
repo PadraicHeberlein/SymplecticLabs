@@ -1,0 +1,53 @@
+{
+  "name": "SymplecticLabs",
+  "tagline": "Independent R&D Lab & Embedded / RF Engineering Studio",
+  "description": "Multidisciplinary engineering and scientific research hub spanning embedded systems, RF/SDR hardware, applied mathematics, physics, cryptography, chemistry, and biomedical computation — plus selective embedded & RF consulting.",
+  "author": "Padraic Heberlein",
+  "url": "https://padraicheberlein.github.io/SymplecticLabs",
+  "github": "https://github.com/PadraicHeberlein",
+  "email": "contact@symplecticlabs.example",
+  "linkedin": "",
+  "orcid": "",
+  "docs": {
+    "industryResume": "",
+    "academicCv": ""
+  },
+  "consulting": {
+    "available": true,
+    "statusText": "Open for select Q1/Q2 engagements",
+    "formAction": "",
+    "ndaNote": "NDA-friendly intake: feel free to describe high-level constraints first and share schematics or proprietary details after mutual NDA execution."
+  },
+  "domains": [
+    {
+      "name": "Embedded & PCB",
+      "slug": "embedded-and-pcb",
+      "accent": "copper",
+      "blurb": "Bare-metal & RTOS firmware, KiCad mixed-signal PCBs, low-power hardware bring-up."
+    },
+    {
+      "name": "RF & Signal Processing",
+      "slug": "rf-and-signal-processing",
+      "accent": "cyan",
+      "blurb": "2.4 GHz & sub-GHz wireless, SDR baseband capture, Wi-Fi CSI, LoRa, FPGA & DSP."
+    },
+    {
+      "name": "Math & Physics",
+      "slug": "math-and-physics",
+      "accent": "cyan",
+      "blurb": "Spectral geometry, numerical C++20 libraries, ray tracing, complex topology, braneworld cosmology."
+    },
+    {
+      "name": "Cryptography & Compute",
+      "slug": "cryptography-and-compute",
+      "accent": "violet",
+      "blurb": "Number theory, cryptographic primitives, custom compute architectures, algorithmic tooling."
+    },
+    {
+      "name": "Chemistry & Biomedical",
+      "slug": "chemistry-and-biomedical",
+      "accent": "emerald",
+      "blurb": "Computational chemistry, instrumentation, bio-signal acquisition, and multidisciplinary scientific tooling."
+    }
+  ]
+}

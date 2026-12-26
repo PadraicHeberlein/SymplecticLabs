@@ -1,0 +1,30 @@
+---
+layout: base.njk
+---
+<article class="note-page">
+  <header class="project-header">
+    <div class="container container-narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/notes/' | url }}">← All Lab Notes</a>
+        {% if domain %}
+          <span class="sep">/</span>
+          <span class="domain-pill domain-{{ domain | domainSlug }}">{{ domain }}</span>
+        {% endif %}
+        {% if date %}
+          <span class="sep">·</span>
+          <time class="mono text-muted" datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+        {% endif %}
+      </nav>
+      <h1 class="project-title">{{ title }}</h1>
+      {% if summary %}
+        <p class="project-subtitle">{{ summary }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container container-narrow">
+    <div class="prose note-body">
+      {{ content | safe }}
+    </div>
+  </div>
+</article>

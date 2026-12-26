@@ -1,0 +1,168 @@
+---
+layout: base.njk
+---
+<article class="project-page">
+  <header class="project-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/projects/' | url }}">← All Projects</a>
+        {% if domain %}
+          <span class="sep">/</span>
+          <span class="domain-pill domain-{{ domain | domainSlug }}">{{ domain }}</span>
+        {% endif %}
+        {% if status %}
+          <span class="status-pill status-{{ status | domainSlug }}">{{ status }}</span>
+        {% endif %}
+        {% if draft %}
+          <span class="status-pill status-draft">Local Draft</span>
+        {% endif %}
+      </nav>
+
+      <h1 class="project-title">{{ title }}</h1>
+      {% if subtitle %}
+        <p class="project-subtitle">{{ subtitle }}</p>
+      {% elif summary %}
+        <p class="project-subtitle">{{ summary }}</p>
+      {% endif %}
+
+      <div class="project-actions">
+        {% if repo %}
+          <a class="btn btn-primary" href="{{ repo }}" target="_blank" rel="noopener noreferrer">
+            View Repository ↗
+          </a>
+        {% endif %}
+        {% if demoAnchor %}
+          <a class="btn btn-accent" href="{{ demoAnchor }}">
+            Launch Interactive Demo ↓
+          </a>
+        {% endif %}
+        <a class="btn btn-ghost" href="{{ '/consulting/' | url }}">
+          Discuss Similar Work
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container project-layout {% if wideLayout %}project-layout-wide{% endif %}">
+    <div class="project-body prose">
+      {% if heroImage %}
+        <figure class="project-hero-figure">
+          <img src="{{ heroImage | url }}" alt="{{ heroAlt or title }}" loading="eager" />
+          {% if heroCaption %}
+            <figcaption>{{ heroCaption }}</figcaption>
+          {% endif %}
+        </figure>
+      {% endif %}
+
+      {{ content | safe }}
+
+      {% if publications and publications.length %}
+        <section class="publications-block" id="publications">
+          <h2>Manuscript &amp; Artifact Index</h2>
+          <p class="muted-note">
+            Papers marked <em>Forthcoming</em> are held privately during active revision/unification and will be linked here once released for public archiving.
+          </p>
+          <div class="table-scroll">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title / Focus</th>
+                  <th>Status</th>
+                  <th>Artifact</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for pub in publications %}
+                  <tr>
+                    <td class="mono nowrap">{{ pub.id }}</td>
+                    <td>{{ pub.title }}</td>
+                    <td><span class="status-pill status-{{ pub.status | domainSlug }}">{{ pub.status }}</span></td>
+                    <td class="mono nowrap">
+                      {% if pub.url %}
+                        <a href="{{ pub.url | url }}">PDF ↗</a>
+                      {% else %}
+                        <span class="text-muted">Forthcoming</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      {% endif %}
+    </div>
+
+    <aside class="project-sidebar">
+      <div class="spec-card">
+        <h2 class="spec-card-title">Technical Dossier</h2>
+        <dl class="spec-list">
+          {% if domain %}
+            <div>
+              <dt>Domain</dt>
+              <dd>{{ domain }}</dd>
+            </div>
+          {% endif %}
+          {% if status %}
+            <div>
+              <dt>Status</dt>
+              <dd><span class="status-pill status-{{ status | domainSlug }}">{{ status }}</span></dd>
+            </div>
+          {% endif %}
+          {% if year %}
+            <div>
+              <dt>Timeline</dt>
+              <dd class="mono">{{ year }}</dd>
+            </div>
+          {% endif %}
+          {% if stack and stack.length %}
+            <div>
+              <dt>Stack / Hardware</dt>
+              <dd>
+                <ul class="tag-list">
+                  {% for item in stack %}
+                    <li class="tag-chip">{{ item }}</li>
+                  {% endfor %}
+                </ul>
+              </dd>
+            </div>
+          {% endif %}
+          {% if tags and tags.length %}
+            <div>
+              <dt>Keywords</dt>
+              <dd>
+                <ul class="tag-list">
+                  {% for tag in tags %}
+                    {% if tag != "project" %}
+                      <li class="tag-chip tag-subtle">{{ tag }}</li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+              </dd>
+            </div>
+          {% endif %}
+          {% if repo %}
+            <div>
+              <dt>Source</dt>
+              <dd><a href="{{ repo }}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a></dd>
+            </div>
+          {% elif sourceNote %}
+            <div>
+              <dt>Availability</dt>
+              <dd class="text-muted">{{ sourceNote }}</dd>
+            </div>
+          {% endif %}
+        </dl>
+      </div>
+
+      {% if consultingRelevance %}
+        <div class="spec-card spec-card-accent">
+          <h2 class="spec-card-title">Contracting Relevance</h2>
+          <p class="spec-card-copy">{{ consultingRelevance }}</p>
+          <a class="inline-link" href="{{ '/consulting/' | url }}">Explore Consulting Capabilities →</a>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+</article>
