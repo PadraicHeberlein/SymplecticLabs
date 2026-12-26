@@ -1,0 +1,56 @@
+---
+layout: base.njk
+title: "Projects"
+description: "Multidisciplinary projects across embedded systems, RF/SDR, applied mathematics, physics, cryptography, chemistry, and biomedical engineering."
+---
+<section class="page-banner">
+  <div class="container">
+    <h1>Projects &amp; Research Programs</h1>
+    <p>
+      Curated hardware builds, RF experiments, first-principles C++/Python software, interactive mathematics, and multi-paper research programs. Filter by domain below.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+      <button type="button" class="filter-btn is-active" data-filter-domain="all">All ({{ collections.projects.length }})</button>
+      {% for d in site.domains %}
+        <button type="button" class="filter-btn" data-filter-domain="{{ d.slug }}">{{ d.name }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="card-grid">
+      {% for project in collections.projects %}
+        <article class="card" data-project-domain="{{ project.data.domain | domainSlug }}">
+          <div class="card-meta">
+            <span class="domain-pill domain-{{ project.data.domain | domainSlug }}">{{ project.data.domain }}</span>
+            <div style="display: flex; gap: 0.35rem; align-items: center;">
+              {% if project.data.status %}
+                <span class="status-pill status-{{ project.data.status | domainSlug }}">{{ project.data.status }}</span>
+              {% endif %}
+              {% if project.data.draft %}
+                <span class="status-pill status-draft">Draft</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <h2 class="card-title">
+            <a href="{{ project.url | url }}">{{ project.data.title }}</a>
+          </h2>
+          <p class="card-summary">{{ project.data.summary }}</p>
+
+          <div class="card-footer">
+            <ul class="tag-list">
+              {% for tech in project.data.stack | head(4) %}
+                <li class="tag-chip">{{ tech }}</li>
+              {% endfor %}
+            </ul>
+            <a class="inline-link" href="{{ project.url | url }}">Open →</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

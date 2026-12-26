@@ -1,0 +1,183 @@
+---
+layout: base.njk
+title: "Consulting"
+description: "Embedded systems, PCB layout, RF/SDR, FPGA/DSP, and applied mathematical modeling contracting by SymplecticLabs."
+---
+<section class="page-banner">
+  <div class="container">
+    <div class="eyebrow" style="margin-bottom: 0.85rem;">
+      <span class="status-dot" aria-hidden="true"></span>
+      {{ site.consulting.statusText }}
+    </div>
+    <h1>Embedded Systems &amp; RF Engineering Consulting</h1>
+    <p>
+      Full-stack hardware-to-mathematics contracting for teams building custom electronics, wireless/RF products, deterministic firmware, or first-principles physical and algorithmic models.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Core Capabilities</h2>
+        <p class="section-sub">Six tightly integrated disciplines — from schematic &amp; layout to DSP, firmware, and mathematical verification.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <span class="domain-pill domain-embedded-and-pcb">01 · Hardware &amp; PCB</span>
+        <h3 class="card-title">End-to-End Embedded Hardware &amp; PCB Design</h3>
+        <p class="card-summary">
+          Schematic capture, KiCad multi-layer &amp; mixed-signal PCB layout, power-delivery &amp; battery/solar budgets, BOM engineering, DFM/ERC/DRC audits, and prototype board bring-up.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="domain-pill domain-embedded-and-pcb">02 · Firmware</span>
+        <h3 class="card-title">Bare-Metal &amp; RTOS Firmware Engineering</h3>
+        <p class="card-summary">
+          Deterministic C/C++20 firmware for ARM Cortex-M, RP2350, ESP32, and STM32 — register-level drivers, USB/SPI/I2C/I2S peripherals, custom boot/linker scripts, and ultra-low-power sleep budgets.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="domain-pill domain-rf-and-signal-processing">03 · RF &amp; Wireless</span>
+        <h3 class="card-title">RF, SDR &amp; Wireless Systems</h3>
+        <p class="card-summary">
+          2.4 GHz &amp; sub-GHz (LoRa / ISM) transceiver integration, controlled-impedance RF layout, antenna matching networks, link budgets, baseband I/Q capture, Wi-Fi CSI sensing, and spectrum/VNA bring-up.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="domain-pill domain-rf-and-signal-processing">04 · FPGA &amp; DSP</span>
+        <h3 class="card-title">FPGA &amp; Digital Signal Processing</h3>
+        <p class="card-summary">
+          RTL design (Verilog / SystemVerilog) on AMD/Xilinx Artix &amp; Spartan families, real-time filtering, spectral estimation, fixed-point DSP pipelines, and host-to-hardware telemetry bridges.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="domain-pill domain-math-and-physics">05 · Math &amp; Modeling</span>
+        <h3 class="card-title">Applied Math, Simulation &amp; Scientific/Crypto Software</h3>
+        <p class="card-summary">
+          First-principles C++20 and Python numerical modeling, electromagnetic &amp; geometric simulations, spectral compression, cryptographic primitives, and reproducible analytical verification suites.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="domain-pill domain-cryptography-and-compute">06 · Reviews &amp; Audits</span>
+        <h3 class="card-title">Prototyping, Reverse Engineering &amp; Technical Audits</h3>
+        <p class="card-summary">
+          Independent schematic/layout design reviews, power &amp; solar energy audits, stubborn hardware/firmware bug isolation, protocol reverse engineering, and feasibility spikes before committing to spin.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Selected Client Case Studies</h2>
+        <p class="section-sub">Sanitized, NDA-safe engineering engagements will be documented here as client releases permit.</p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="card" style="border-style: dashed;">
+        <div class="card-meta">
+          <span class="domain-pill domain-rf-and-signal-processing">Case Study Slot</span>
+          <span class="status-pill status-forthcoming">NDA-Safe Template</span>
+        </div>
+        <h3 class="card-title">Public Proof-of-Work Available Now</h3>
+        <p class="card-summary">
+          While commercial client projects remain under NDA, explore my public technical work in <a href="{{ '/projects/esp32-firebeetle-rf/' | url }}">2.4 GHz SDR &amp; Wi-Fi CSI</a>, <a href="{{ '/projects/lora-sensor-node/' | url }}">Sub-GHz LoRa Sensor Hardware</a>, and <a href="{{ '/projects/orangepeel/' | url }}">Spectral Geometry &amp; Signal Processing</a> to evaluate engineering rigor directly.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="inquire">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Start an Engagement</h2>
+        <p class="section-sub">Reach out directly by email or submit a brief technical scope below.</p>
+      </div>
+    </div>
+
+    <div class="inquiry-grid">
+      <div class="form-card">
+        <div class="notice-box">
+          <strong>NDA-Friendly Intake:</strong> {{ site.consulting.ndaNote }}
+        </div>
+
+        {% if site.consulting.formAction %}
+          <form action="{{ site.consulting.formAction }}" method="POST">
+        {% else %}
+          <form action="mailto:{{ site.email }}" method="GET" enctype="text/plain">
+        {% endif %}
+          <div class="form-field">
+            <label for="c-name">Your Name &amp; Organization</label>
+            <input id="c-name" name="name" type="text" required placeholder="Jane Doe — Acme Hardware" />
+          </div>
+          <div class="form-field">
+            <label for="c-email">Email Address</label>
+            <input id="c-email" name="email" type="email" required placeholder="jane@company.com" />
+          </div>
+          <div class="form-field">
+            <label for="c-area">Primary Discipline</label>
+            <select id="c-area" name="discipline">
+              <option>Embedded Hardware &amp; PCB Design</option>
+              <option>Bare-Metal / RTOS Firmware</option>
+              <option>RF, SDR &amp; Wireless Systems</option>
+              <option>FPGA &amp; DSP</option>
+              <option>Applied Math / Simulation / Scientific Software</option>
+              <option>Design Review / Power Audit / Prototyping</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="c-scope">High-Level Project Summary &amp; Timeline</label>
+            <textarea id="c-scope" name="message" rows="5" required placeholder="Describe target hardware/MCU/RF band, key constraints, deliverables, and desired timeline (omit confidential IP until NDA is in place)."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            {% if site.consulting.formAction %}Send Inquiry{% else %}Compose Email Inquiry{% endif %}
+          </button>
+          {% if not site.consulting.formAction %}
+            <p class="text-muted" style="font-size: 0.78rem; margin: 0.75rem 0 0;">
+              Tip: Add a Formspree or Web3Forms endpoint to <code>consulting.formAction</code> in <code>src/_data/site.json</code> for one-click form submission without opening a mail client.
+            </p>
+          {% endif %}
+        </form>
+      </div>
+
+      <aside class="spec-card">
+        <h3 class="spec-card-title">Direct Channels &amp; Workflow</h3>
+        <dl class="spec-list">
+          <div>
+            <dt>Direct Email</dt>
+            <dd class="mono"><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd class="mono"><a href="{{ site.github }}" target="_blank" rel="noopener noreferrer">github.com/PadraicHeberlein ↗</a></dd>
+          </div>
+          <div>
+            <dt>Typical Engagement Flow</dt>
+            <dd>
+              <ol style="margin: 0.25rem 0 0; padding-left: 1.15rem; color: var(--text-secondary); font-size: 0.86rem;">
+                <li>Initial 20–30 min scoping call (mutual NDA available)</li>
+                <li>Written technical specification, milestones &amp; verification criteria</li>
+                <li>Iterative delivery with reproducible repos, schematics, and bench test logs</li>
+              </ol>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>

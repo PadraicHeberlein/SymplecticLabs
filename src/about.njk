@@ -1,0 +1,117 @@
+---
+layout: base.njk
+title: "About"
+description: "About Padraic Heberlein and SymplecticLabs — background, toolchain, hardware test bench, and CV links."
+---
+<section class="page-banner">
+  <div class="container">
+    <h1>About SymplecticLabs</h1>
+    <p>
+      An independent engineering lab and multidisciplinary research practice founded by {{ site.author }} — built around first-principles hardware, RF/signal processing, mathematics, physics, and scientific computing.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container project-layout">
+    <div class="prose">
+      <h2>Lab Philosophy</h2>
+      <p>
+        <strong>SymplecticLabs</strong> sits at the junction where clean mathematical structure meets real physical hardware. Whether designing a 915 MHz low-power sensor node, writing a zero-SDK bare-metal USB driver on an RP2350, capturing undocumented 2.4 GHz baseband I/Q frames from an ESP32, compressing 3D meshes into 1D $L_p$ spectral signals, or testing 5D braneworld cosmologies against observational bounds, the operating principle is identical: <strong>derive from first principles, verify quantitatively, and ship reproducible artifacts.</strong>
+      </p>
+      <p>
+        As the lab grows, this site serves two complementary roles: a public technical archive across broad R&amp;D subjects (mathematics, physics, embedded &amp; RF engineering, cryptography, chemistry, and biomedical computation) and a home for selective embedded systems &amp; RF engineering consulting.
+      </p>
+
+      <h2>Engineering Toolchain &amp; Capabilities</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Primary Tools, Languages &amp; Standards</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Embedded &amp; Systems</strong></td>
+              <td>C, Modern C++20, ARM Cortex-M / RP2350 / ESP32 / STM32, bare-metal register drivers, linker scripts, USB/SPI/I2C/I2S, CMake</td>
+            </tr>
+            <tr>
+              <td><strong>ECAD &amp; Mechanical</strong></td>
+              <td>KiCad (multi-layer &amp; mixed-signal schematics/PCB, ERC/DRC automation, Gerber/STEP), FreeCAD parametric enclosures, power/solar budgeting</td>
+            </tr>
+            <tr>
+              <td><strong>RF, Wireless &amp; FPGA</strong></td>
+              <td>2.4 GHz &amp; 915 MHz ISM/LoRa, SDR baseband I/Q DSP, Wi-Fi CSI sensing, Verilog / SystemVerilog (AMD/Xilinx Spartan/Artix)</td>
+            </tr>
+            <tr>
+              <td><strong>Math, Physics &amp; Scientific</strong></td>
+              <td>Python (NumPy/SciPy/Matplotlib), Mathematica, LaTeX/TikZ, numerical ODE/PDE solvers, spectral analysis, ray tracing, WebGL/Canvas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Hardware Lab &amp; Test Bench</h2>
+      <p>
+        In-house prototyping and verification bench for rapid schematic-to-bring-up cycles:
+      </p>
+      <ul>
+        <li><strong>RF &amp; Spectrum Verification:</strong> 2.4 GHz / sub-GHz SDR capture setups, VNA antenna/matching measurements, and spectrum waterfall diagnostics.</li>
+        <li><strong>Embedded Bring-Up &amp; Debug:</strong> Oscilloscope &amp; logic analyzer probing, SWD/JTAG debuggers, USB-UART bridges, and current-profile power logging for sleep/solar budgets.</li>
+        <li><strong>PCB Assembly &amp; Mechanical Prototyping:</strong> Fine-pitch SMD soldering/rework, bench power supplies, and 3D-printed parametric enclosures for field testing.</li>
+      </ul>
+      <p class="text-muted" style="font-size: 0.86rem;">
+        <em>Note: Specific test instrument models can be updated directly in <code>src/about.njk</code> as bench gear evolves.</em>
+      </p>
+    </div>
+
+    <aside class="project-sidebar">
+      <div class="spec-card">
+        <h2 class="spec-card-title">Curriculum Vitae</h2>
+        <p class="spec-card-copy">
+          Two tailored resumes maintained from unified LaTeX sources: an ATS-friendly Industry Engineering Resume and a full Academic / Research CV.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 0.55rem;">
+          {% if site.docs.industryResume %}
+            <a class="btn btn-primary" href="{{ site.docs.industryResume | url }}" target="_blank" rel="noopener noreferrer">Industry Resume (PDF) ↗</a>
+          {% else %}
+            <span class="tag-chip" style="padding: 0.45rem 0.65rem;">Industry Resume PDF — configure in <code>site.json</code></span>
+          {% endif %}
+          {% if site.docs.academicCv %}
+            <a class="btn btn-ghost" href="{{ site.docs.academicCv | url }}" target="_blank" rel="noopener noreferrer">Academic CV (PDF) ↗</a>
+          {% else %}
+            <span class="tag-chip" style="padding: 0.45rem 0.65rem;">Academic CV PDF — configure in <code>site.json</code></span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <h2 class="spec-card-title">Profiles &amp; Contact</h2>
+        <dl class="spec-list">
+          <div>
+            <dt>GitHub</dt>
+            <dd class="mono"><a href="{{ site.github }}" target="_blank" rel="noopener noreferrer">@PadraicHeberlein ↗</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd class="mono"><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+          </div>
+          {% if site.linkedin %}
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">Profile ↗</a></dd>
+            </div>
+          {% endif %}
+          {% if site.orcid %}
+            <div>
+              <dt>ORCID</dt>
+              <dd class="mono"><a href="{{ site.orcid }}" target="_blank" rel="noopener noreferrer">{{ site.orcid }} ↗</a></dd>
+            </div>
+          {% endif %}
+        </dl>
+      </div>
+    </aside>
+  </div>
+</section>

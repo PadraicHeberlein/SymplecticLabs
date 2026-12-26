@@ -1,0 +1,36 @@
+---
+layout: base.njk
+title: "Lab Notes"
+description: "Technical derivations, RF bench notes, embedded debugging logs, and multidisciplinary research notes."
+---
+<section class="page-banner">
+  <div class="container container-narrow">
+    <h1>Lab Notes</h1>
+    <p>
+      Focused engineering notes, mathematical derivations, RF &amp; power measurements, and research memos that sit between quick experiments and full project dossiers.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container-narrow">
+    {% if collections.notes.length %}
+      <div class="note-list">
+        {% for note in collections.notes %}
+          <article class="note-row">
+            <div class="note-row-top">
+              <span class="domain-pill domain-{{ note.data.domain | domainSlug }}">{{ note.data.domain }}</span>
+              <time class="mono text-muted" style="font-size: 0.78rem;" datetime="{{ note.date | isoDate }}">{{ note.date | readableDate }}</time>
+            </div>
+            <h3><a href="{{ note.url | url }}">{{ note.data.title }}</a></h3>
+            <p>{{ note.data.summary }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="spec-card">
+        <p class="text-muted" style="margin: 0;">Lab notes are on the way. Drop any Markdown file into <code>src/notes/</code> to publish.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

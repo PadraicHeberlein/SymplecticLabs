@@ -1,0 +1,131 @@
+---
+layout: base.njk
+title: ""
+---
+<section class="hero">
+  <canvas id="conformal-hero-canvas" class="hero-motif-canvas" aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <div class="eyebrow">
+      <span class="status-dot" aria-hidden="true"></span>
+      Independent R&amp;D Lab · Embedded &amp; RF Studio
+    </div>
+    <h1>From RF hardware &amp; bare-metal silicon to conformal geometry &amp; cosmology.</h1>
+    <p class="hero-lead">
+      <strong>SymplecticLabs</strong> is {{ site.author }}'s independent engineering studio and multidisciplinary research hub — spanning embedded systems, PCB &amp; RF design, applied mathematics, physics, cryptography, chemistry, and biomedical computation.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ '/projects/' | url }}">Explore Projects</a>
+      <a class="btn btn-accent" href="{{ '/projects/complex-grapher/' | url }}">Try 3D Complex Grapher</a>
+      <a class="btn btn-ghost" href="{{ '/consulting/' | url }}">Embedded &amp; RF Consulting</a>
+    </div>
+    <p class="hero-math-caption">
+      <span>Background foliation:</span>
+      <span>w(z) = ln((z − a) / (z + a)) — orthogonal conformal &amp; symplectic level sets</span>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Research &amp; Engineering Domains</h2>
+        <p class="section-sub">Filter the lab catalog by discipline — from physical hardware bring-up to abstract mathematics.</p>
+      </div>
+      <a class="inline-link" href="{{ '/projects/' | url }}">Browse all projects →</a>
+    </div>
+
+    <div class="domain-grid">
+      {% for d in site.domains %}
+        <a class="domain-card" href="{{ '/projects/' | url }}?domain={{ d.slug }}">
+          <span class="domain-pill domain-{{ d.slug }}" style="margin-bottom: 0.55rem;">{{ d.name }}</span>
+          <p>{{ d.blurb }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Featured Work</h2>
+        <p class="section-sub">Selected software, RF hardware, interactive mathematics, and multi-paper research programs.</p>
+      </div>
+      <a class="inline-link" href="{{ '/projects/' | url }}">Full index →</a>
+    </div>
+
+    <div class="card-grid">
+      {% for project in collections.featuredProjects | head(6) %}
+        <article class="card">
+          <div class="card-meta">
+            <span class="domain-pill domain-{{ project.data.domain | domainSlug }}">{{ project.data.domain }}</span>
+            {% if project.data.status %}
+              <span class="status-pill status-{{ project.data.status | domainSlug }}">{{ project.data.status }}</span>
+            {% endif %}
+          </div>
+          <h3 class="card-title">
+            <a href="{{ project.url | url }}">{{ project.data.title }}</a>
+          </h3>
+          <p class="card-summary">{{ project.data.summary }}</p>
+          <div class="card-footer">
+            <ul class="tag-list">
+              {% for tech in project.data.stack | head(3) %}
+                <li class="tag-chip">{{ tech }}</li>
+              {% endfor %}
+            </ul>
+            <a class="inline-link" href="{{ project.url | url }}">Read →</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if collections.notes.length %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2>Recent Lab Notes</h2>
+        <p class="section-sub">Shorter derivations, hardware bench logs, RF measurements, and research notebooks.</p>
+      </div>
+      <a class="inline-link" href="{{ '/notes/' | url }}">All lab notes →</a>
+    </div>
+
+    <div class="note-list">
+      {% for note in collections.notes | head(3) %}
+        <article class="note-row">
+          <div class="note-row-top">
+            <span class="domain-pill domain-{{ note.data.domain | domainSlug }}">{{ note.data.domain }}</span>
+            <time class="mono text-muted" style="font-size: 0.78rem;" datetime="{{ note.date | isoDate }}">{{ note.date | readableDate }}</time>
+          </div>
+          <h3><a href="{{ note.url | url }}">{{ note.data.title }}</a></h3>
+          <p>{{ note.data.summary }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="consulting-banner">
+      <div>
+        <div class="eyebrow" style="margin-bottom: 0.65rem;">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ site.consulting.statusText }}
+        </div>
+        <h2>Need help with Embedded Hardware, RF/SDR, FPGA, or Numerical Modeling?</h2>
+        <p>
+          SymplecticLabs takes on selective contracting engagements spanning KiCad PCB design, bare-metal &amp; RTOS firmware, 2.4 GHz / sub-GHz RF bring-up, FPGA/DSP pipelines, and first-principles scientific software.
+        </p>
+      </div>
+      <div>
+        <a class="btn btn-primary" href="{{ '/consulting/' | url }}">View Consulting Scope →</a>
+      </div>
+    </div>
+  </div>
+</section>
